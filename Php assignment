@@ -1,0 +1,64 @@
+1. <?php
+$servername = "localhost";   // Database server (usually localhost)
+$username   = "root";        // Database username
+$password   = "";            // Database password (default empty in XAMPP/WAMP)
+$dbname     = "school";      // Database name
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+echo "Connected successfully";
+?>
+2. -- Create database
+CREATE DATABASE school;
+
+-- Use the database
+USE school;
+
+-- Create students table
+CREATE TABLE student (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    index_number VARCHAR(50) UNIQUE NOT NULL,
+    gender ENUM('Male', 'Female') NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+3. <?php
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$dbname     = "school";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Sample student data (can come from form input)
+$name         = "John Doe";
+$index_number = "ST12345";
+$gender       = "Male";
+$pass         = "mypassword123";
+
+// Hash the password before storing
+$hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+
+// Insert query
+$sql = "INSERT INTO student (name, index_number, gender, password) 
+        VALUES ('$name', '$index_number', '$gender', '$hashed_pass')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "New student inserted successfully";
+} else {
+    echo "Error: " . $sql . "<br>" . $conn->error;
+}
+
+$conn->close();
+?>
